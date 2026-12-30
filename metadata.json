@@ -1,0 +1,6 @@
+{
+  "name": "SwapSure",
+  "description": "Trip-safe battery matching prototype for EV swap stations using deterministic, explainable rules and fictional demo data.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
