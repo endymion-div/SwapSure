@@ -10,7 +10,7 @@
 
 > **Right Battery. Right Driver. Smarter Journeys.**
 
-An intelligent, explainable, and trip-aware battery allocation platform designed to improve battery swapping decisions for electric vehicle (EV) swap stations.
+An intelligent, explainable and trip-aware battery allocation platform designed to improve battery swapping decisions for electric vehicle (EV) swap stations.
 
 ---
 
@@ -18,9 +18,9 @@ An intelligent, explainable, and trip-aware battery allocation platform designed
 
 **SwapSure** is a responsive web application that helps EV battery swapping station operators recommend the most suitable battery for a driver's upcoming journey.
 
-Instead of assigning batteries solely based on their charge percentage or availability, SwapSure considers multiple operational parameters, including expected trip distance, vehicle load, battery health, state of charge, rated range, charging cycles, and fault status.
+Instead of assigning batteries solely based on their charge percentage or availability, SwapSure considers multiple operational parameters, including expected trip distance, vehicle load, battery health, state of charge, rated range, charging cycles and fault status.
 
-The platform uses a deterministic, explainable battery matching algorithm to identify eligible battery packs, rank them according to trip requirements, and recommend the most efficient available option.
+The platform uses a deterministic, explainable battery matching algorithm to identify eligible battery packs, rank them according to trip requirements and recommend the most efficient available option.
 
 When no suitable battery is available at the selected station, SwapSure avoids forcing an unsuitable assignment and provides alternative recommendations based on simulated nearby-station inventory or charging availability.
 
@@ -45,7 +45,7 @@ The project was developed for the **HackSmart 2.0 – Right Battery, Right Drive
 
 ## 🚨 Problem Statement
 
-Electric vehicle battery swapping stations serve drivers with different travel requirements, vehicle categories, and operational loads.
+Electric vehicle battery swapping stations serve drivers with different travel requirements, vehicle categories and operational loads.
 
 However, batteries available at a station may differ significantly in terms of:
 
@@ -57,11 +57,11 @@ However, batteries available at a station may differ significantly in terms of:
 - Operational availability.
 - Fault status.
 
-Assigning a battery without considering these factors may result in insufficient range, interrupted journeys, inefficient inventory utilization, unnecessary battery swaps, and reduced driver satisfaction.
+Assigning a battery without considering these factors may result in insufficient range, interrupted journeys, inefficient inventory utilization, unnecessary battery swaps and reduced driver satisfaction.
 
 Additionally, assigning the highest-capacity battery to every driver may leave insufficient resources for drivers with longer or more demanding trips.
 
-Station operators therefore need a fast, transparent, and trip-aware battery allocation system that recommends suitable batteries while efficiently utilizing available inventory.
+Station operators therefore need a fast, transparent and trip-aware battery allocation system that recommends suitable batteries while efficiently utilizing available inventory.
 
 ---
 
@@ -145,7 +145,7 @@ The estimation accounts for:
 - Rated battery range.
 - Remaining battery charge.
 - Battery health and degradation.
-- Light, Standard, or Heavy load conditions.
+- Light, Standard or Heavy load conditions.
 
 This provides a more contextual demonstration of battery range estimation than using charge percentage alone.
 
@@ -422,7 +422,7 @@ The ranking priorities are:
 
 ### Step 6: Generate Recommendation
 
-The highest-ranked eligible battery is recommended along with its estimated usable range, remaining margin, eligibility checks, and explanation.
+The highest-ranked eligible battery is recommended along with its estimated usable range, remaining margin, eligibility checks and explanation.
 
 If no local battery qualifies, the application evaluates available alternatives.
 
@@ -663,3 +663,4 @@ swapsure/
 ├── .env.example
 ├── .gitignore
 ├── index.html
+├── meta
