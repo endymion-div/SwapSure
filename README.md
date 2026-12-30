@@ -1,211 +1,665 @@
-# SwapSure — Trip-Safe Battery Matching
+# 🔋 SwapSure – Trip-Safe Battery Matching
 
-**An explainable battery-to-driver matching prototype for EV swap stations.**
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Hackathon](https://img.shields.io/badge/HackSmart-2.0-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Prototype-success?style=for-the-badge)
 
-SwapSure helps a station operator choose a battery with enough estimated range for a driver's expected trip. It accounts for trip distance, load, charge level, battery health, and fault status. If the station cannot cover the trip with its available demo inventory, SwapSure explains the issue and presents a suitable alternative when one exists.
+> **Right Battery. Right Driver. Smarter Journeys.**
 
-> **Prototype notice:** SwapSure uses fictional demo data and illustrative thresholds. It is not connected to Battery Smart systems and is not intended to make real-world battery safety or dispatch decisions.
+An intelligent, explainable, and trip-aware battery allocation platform designed to improve battery swapping decisions for electric vehicle (EV) swap stations.
 
-## The problem
+---
 
-Battery packs can differ in charge, health, and availability. Drivers also have different trip distances and loads. A battery that is suitable for one trip may not have enough estimated usable range for another. If the match is poor, a driver may have to stop before finishing the expected trip. Station operators need to make these decisions quickly and understand why a pack was selected.
+## 📌 Project Overview
 
-The **Right Battery, Right Driver** challenge asks for a system that can make a suitable assignment, keep the swap process moving, explain its decision, and handle the case where no suitable battery is available.
+**SwapSure** is a responsive web application that helps EV battery swapping station operators recommend the most suitable battery for a driver's upcoming journey.
 
-## The solution
+Instead of assigning batteries solely based on their charge percentage or availability, SwapSure considers multiple operational parameters, including expected trip distance, vehicle load, battery health, state of charge, rated range, charging cycles, and fault status.
 
-SwapSure provides a station-side decision workflow:
+The platform uses a deterministic, explainable battery matching algorithm to identify eligible battery packs, rank them according to trip requirements, and recommend the most efficient available option.
 
-1. The operator selects a station and enters the driver's trip distance and load category.
-2. SwapSure calculates the trip's required range, including a demo safety reserve.
-3. It estimates the usable range of each battery at that station.
-4. It excludes batteries that are unavailable, fault-flagged, below configured demo thresholds, or unable to cover the trip.
-5. It recommends the eligible battery with the closest sufficient range and explains the result.
-6. If no local pack qualifies, it searches the fictional nearby-station inventory and can show a suitable alternative or the estimated wait for a charging pack.
-7. Once the operator completes a valid swap, the prototype updates the battery status and records the decision in Swap History.
+When no suitable battery is available at the selected station, SwapSure avoids forcing an unsuitable assignment and provides alternative recommendations based on simulated nearby-station inventory or charging availability.
 
-This gives the operator a quick, traceable recommendation while avoiding a forced assignment when the demo inventory cannot cover the trip.
+The project was developed for the **HackSmart 2.0 – Right Battery, Right Driver** challenge.
 
-## How matching works
+---
 
-SwapSure uses deterministic rules so the recommendation can be inspected and explained. The matching decision does not depend on a black-box AI model.
+## 🏆 Hackathon Details
 
-### 1. Calculate the trip requirement
+| Category | Details |
+|---|---|
+| Project Name | SwapSure |
+| Hackathon | HackSmart 2.0 |
+| Challenge | Right Battery, Right Driver |
+| Domain | Electric Mobility & Sustainable Transportation |
+| Project Type | Responsive Web Application |
+| Core Technology | Rule-Based Decision Engine |
+| Target Users | EV Battery Swap Station Operators |
+| Development Status | Functional Prototype |
+
+---
+
+## 🚨 Problem Statement
+
+Electric vehicle battery swapping stations serve drivers with different travel requirements, vehicle categories, and operational loads.
+
+However, batteries available at a station may differ significantly in terms of:
+
+- State of Charge (SoC).
+- State of Health (SoH).
+- Estimated usable range.
+- Battery degradation.
+- Charging cycles.
+- Operational availability.
+- Fault status.
+
+Assigning a battery without considering these factors may result in insufficient range, interrupted journeys, inefficient inventory utilization, unnecessary battery swaps, and reduced driver satisfaction.
+
+Additionally, assigning the highest-capacity battery to every driver may leave insufficient resources for drivers with longer or more demanding trips.
+
+Station operators therefore need a fast, transparent, and trip-aware battery allocation system that recommends suitable batteries while efficiently utilizing available inventory.
+
+---
+
+## 💡 Proposed Solution
+
+SwapSure introduces an explainable battery allocation system that evaluates driver requirements against available battery specifications.
+
+The platform aims to:
+
+- Recommend batteries with sufficient estimated range.
+- Account for vehicle load and battery degradation.
+- Exclude fault-flagged and unavailable batteries.
+- Preserve higher-capacity batteries for more demanding journeys.
+- Explain why a battery was selected or rejected.
+- Provide alternative options when no local battery qualifies.
+- Maintain traceable records of battery allocation decisions.
+- Simplify station-level inventory management.
+
+Unlike a black-box recommendation system, SwapSure uses transparent mathematical calculations and configurable eligibility rules, allowing operators to understand the reasoning behind every recommendation.
+
+---
+
+## ✨ Key Features
+
+### 📊 1. Station Management Dashboard
+
+A centralized dashboard providing an overview of the selected battery swapping station.
+
+- Station selection and switching.
+- Total battery inventory overview.
+- Available battery count.
+- Charging battery count.
+- Fault-flagged battery count.
+- Recent swap decisions.
+- Quick access to battery inventory.
+- Quick access to swap history.
+- One-click access to new battery swap requests.
+- Preconfigured demonstration scenarios.
+
+### 🔄 2. Intelligent Battery Matching
+
+The core functionality of SwapSure recommends a suitable battery based on the driver's expected journey.
+
+The matching engine considers:
+
+- Driver ID.
+- Expected trip distance.
+- Vehicle category.
+- Vehicle load category.
+- Battery rated range.
+- State of Charge (SoC).
+- State of Health (SoH).
+- Charging cycle count.
+- Battery availability.
+- Active fault flags.
+- Configurable eligibility thresholds.
+
+Every available battery is evaluated before a recommendation is generated.
+
+### 🛡️ 3. Trip-Aware Eligibility System
+
+SwapSure incorporates multiple eligibility checks into its recommendation process.
+
+A battery must:
+
+- Be marked as Available.
+- Have no active fault flags.
+- Meet the minimum charge threshold.
+- Meet the minimum health threshold.
+- Provide sufficient estimated usable range.
+- Cover the expected trip distance, including the configured demo reserve.
+
+Batteries that fail any eligibility check are excluded from the recommendation.
+
+### ⚡ 4. Dynamic Range Estimation
+
+Instead of relying exclusively on the manufacturer's rated battery range, SwapSure estimates usable range by considering battery condition and vehicle load.
+
+The estimation accounts for:
+
+- Rated battery range.
+- Remaining battery charge.
+- Battery health and degradation.
+- Light, Standard, or Heavy load conditions.
+
+This provides a more contextual demonstration of battery range estimation than using charge percentage alone.
+
+### 🎯 5. Best-Fit Battery Allocation
+
+SwapSure does not automatically recommend the battery with the highest charge or maximum range.
+
+Instead, it selects the eligible battery with the smallest sufficient range surplus.
+
+This approach aims to:
+
+- Reduce unnecessary allocation of high-capacity batteries.
+- Preserve higher-range batteries for longer journeys.
+- Improve battery inventory utilization.
+- Match available resources with individual trip requirements.
+
+When batteries have identical range surpluses, the algorithm prioritizes higher battery health, followed by fewer charging cycles.
+
+### 🧠 6. Explainable Recommendation Engine
+
+Every battery recommendation is accompanied by a detailed explanation.
+
+Operators can inspect:
+
+- Required trip range.
+- Estimated usable battery range.
+- Remaining range margin.
+- Battery eligibility checks.
+- Battery ranking.
+- Reasons for selecting the recommended battery.
+- Reasons for rejecting other batteries.
+- Reasons why other eligible batteries ranked lower.
+
+This improves transparency and makes allocation decisions easier to understand and review.
+
+### 🚫 7. No-Match Detection
+
+When no battery satisfies the trip requirements, SwapSure displays a no-match result rather than recommending an unsuitable local battery.
+
+Possible reasons include:
+
+- Insufficient estimated range.
+- Low battery charge.
+- Poor battery health.
+- Active fault flags.
+- Batteries currently charging.
+- Batteries currently in use.
+- Lack of eligible inventory.
+
+The system explains the result and searches for suitable demo alternatives.
+
+### 📍 8. Nearby Station Recommendations
+
+If no suitable battery is available at the current station, SwapSure evaluates the fictional inventory of nearby stations.
+
+The alternative recommendation may include:
+
+- Nearby station name.
+- Station ID.
+- Simulated distance from the current station.
+- Recommended battery ID.
+- Estimated usable range.
+- Alternative battery suitability.
+
+This demonstrates how a connected station network could assist drivers when local inventory cannot meet their requirements.
+
+### ⏳ 9. Charging Alternatives
+
+When appropriate, SwapSure can identify charging batteries that may become suitable after charging.
+
+The system can display illustrative charging wait estimates, helping demonstrate alternative allocation strategies without forcing an immediate unsuitable swap.
+
+### 🔋 10. Battery Inventory Management
+
+A dedicated inventory management workspace allows station operators to inspect and modify demo battery records.
+
+Battery information includes:
+
+| Parameter | Description |
+|---|---|
+| Battery ID | Unique battery identifier |
+| Station ID | Associated swapping station |
+| Rated Range | Nominal battery range in kilometres |
+| State of Charge | Remaining battery charge percentage |
+| State of Health | Battery condition percentage |
+| Charge Cycles | Recorded charging cycle count |
+| Status | Current operational availability |
+| Fault Flag | Indicates a recorded battery fault |
+| Estimated Range | Calculated load-adjusted usable range |
+
+Inventory management capabilities include:
+
+- Search battery records.
+- Filter available inventory.
+- Add new demo batteries.
+- Edit existing battery specifications.
+- Update battery availability.
+- Modify battery health and charge values.
+- Manage fault flags.
+- Inspect trip-adjusted range estimates.
+
+### 📜 11. Swap History & Decision Tracking
+
+SwapSure maintains a history of completed swaps and no-match decisions.
+
+Each record can contain:
+
+- Unique swap ID.
+- Date and timestamp.
+- Driver ID.
+- Station details.
+- Vehicle category.
+- Expected trip distance.
+- Load category.
+- Required trip range.
+- Selected battery ID.
+- Estimated usable range.
+- Remaining range margin.
+- Swap outcome.
+- Eligibility checks.
+- Rejected battery explanations.
+- Applied eligibility thresholds.
+- Alternative recommendations.
+- Decision calculation time.
+
+This provides a traceable record of the recommendation process.
+
+### 🔄 12. Swap Completion Workflow
+
+Once an eligible battery has been recommended, the operator can complete the swap.
+
+The application:
+
+- Checks whether the selected battery remains available and fault-free.
+- Updates the selected battery status to In Use.
+- Records the completed swap in the history.
+- Updates the locally stored inventory.
+
+### 🧪 13. Interactive Demo Simulator
+
+SwapSure includes predefined scenarios to demonstrate different battery allocation outcomes.
+
+These scenarios allow users to explore:
+
+- Successful battery recommendations.
+- Heavy-load journeys.
+- Long-distance journeys.
+- Multiple eligible batteries.
+- Insufficient local battery inventory.
+- Nearby-station alternatives.
+- Battery rejection explanations.
+
+### ⚙️ 14. Configurable Settings
+
+Operators can customize the illustrative eligibility thresholds.
+
+Available settings include:
+
+- Minimum battery charge percentage.
+- Minimum battery health percentage.
+- Reset demo inventory.
+- Restore original application settings.
+- Reset swap history to its seeded state.
+
+### 💾 15. Persistent Local Storage
+
+SwapSure uses browser-based local storage to preserve application state.
+
+Stored information includes:
+
+- Battery inventory changes.
+- Swap history.
+- Selected station.
+- Configurable thresholds.
+- Theme preferences.
+
+The application does not require an external database for its prototype functionality.
+
+### 🌗 16. Modern & Responsive UI/UX
+
+- Light and dark themes.
+- Responsive desktop and mobile layouts.
+- Interactive battery visualizations.
+- Status indicators.
+- Organized sidebar navigation.
+- Battery health and charge indicators.
+- Expandable recommendation explanations.
+- Accessible interface controls.
+- Persistent theme preferences.
+- Clean, energy-inspired dashboard design.
+
+---
+
+## 🧮 Battery Matching Algorithm
+
+SwapSure uses a deterministic, rule-based matching algorithm designed to provide transparent and reproducible recommendations.
+
+### Step 1: Calculate Required Trip Range
+
+A 15% illustrative reserve is added to the expected trip distance.
 
 ```text
-required range = expected trip distance × 1.15
+Required Range = Trip Distance × 1.15
 ```
 
-The `1.15` factor adds a 15% reserve in the demo calculation.
-
-### 2. Estimate each battery's usable range
+For example:
 
 ```text
-estimated usable range = rated range
-                         × (state of charge / 100)
-                         × (state of health / 100)
-                         ÷ load multiplier
+Expected Trip Distance = 45 km
+
+Required Range = 45 × 1.15
+               = 51.75 km
 ```
 
-Demo load multipliers:
+The recommended battery must provide an estimated usable range of at least 51.75 km.
 
-| Load category | Multiplier |
-| --- | ---: |
+### Step 2: Calculate Estimated Usable Battery Range
+
+```text
+Estimated Usable Range =
+    Rated Range × (SoC / 100) × (SoH / 100)
+    ──────────────────────────────────────
+                 Load Multiplier
+```
+
+Where:
+
+- **Rated Range:** Nominal battery range in kilometres.
+- **SoC:** State of Charge.
+- **SoH:** State of Health.
+- **Load Multiplier:** Adjustment based on vehicle load.
+
+### Load Multipliers
+
+| Load Category | Multiplier |
+|---|---:|
 | Light | 1.00 |
 | Standard | 1.10 |
 | Heavy | 1.25 |
 
-### 3. Apply eligibility rules
+Heavier loads reduce the estimated usable battery range in the demo model.
 
-A battery can be considered only when it:
+### Step 3: Apply Eligibility Thresholds
 
-- Has status **Available**
-- Has no active fault flag
-- Meets the configured minimum state of charge
-- Meets the configured minimum state of health
-- Has estimated usable range greater than or equal to the required trip range
+Default demo thresholds:
 
-The minimum charge and health values are configurable demo settings. They are not official or validated operating thresholds.
+| Parameter | Default Requirement |
+|---|---|
+| Minimum State of Charge | 20% |
+| Minimum State of Health | 70% |
+| Battery Status | Available |
+| Active Fault Flag | False |
+| Estimated Usable Range | At least the required trip range |
 
-### 4. Rank eligible batteries
+These thresholds are configurable and are intended solely for demonstration purposes.
 
-Among eligible packs, SwapSure prefers the one with the **smallest positive range surplus**. This aims to reserve higher-capacity packs for trips that need them. If two packs have the same surplus, higher health and then fewer charge cycles are used as tie-breakers.
-
-### 5. Explain the result
-
-The recommendation shows the trip requirement, estimated usable range, and remaining margin. It also explains why other packs were filtered out or ranked lower, for example:
-
-- “Estimated range is below the trip requirement.”
-- “Battery has an active fault flag.”
-- “Battery is currently charging.”
-- “Battery is below the configured demo health threshold.”
-
-## Example scenarios
-
-The demo includes fictional stations **KOL-01** and **KOL-02** and batteries with illustrative values.
-
-### Heavy trip with a suitable local match
-
-For a 45 km trip with Heavy load:
+### Step 4: Calculate Range Surplus
 
 ```text
-required range = 45 × 1.15 = 51.75 km
+Range Surplus = Estimated Usable Range - Required Range
 ```
 
-Using the sample battery values, BS-104 has an estimated usable range of about 53.4 km and qualifies. BS-309 also qualifies but has more range surplus, so BS-104 ranks first. A battery with a fault flag is excluded even if its estimated range would otherwise be sufficient.
+Batteries with a negative surplus are rejected.
 
-### Heavy long trip with no suitable local match
+Eligible batteries are ranked according to their smallest non-negative range surplus.
 
-For a 75 km trip with Heavy load:
+### Step 5: Rank Eligible Batteries
+
+The ranking priorities are:
+
+1. Smallest sufficient range surplus.
+2. Higher State of Health.
+3. Lower charging cycle count.
+
+### Step 6: Generate Recommendation
+
+The highest-ranked eligible battery is recommended along with its estimated usable range, remaining margin, eligibility checks, and explanation.
+
+If no local battery qualifies, the application evaluates available alternatives.
+
+---
+
+## 🔍 Example Battery Calculation
+
+Consider the following battery:
+
+| Parameter | Value |
+|---|---:|
+| Battery ID | BS-104 |
+| Rated Range | 90 km |
+| State of Charge | 78% |
+| State of Health | 95% |
+| Load Category | Heavy |
+| Load Multiplier | 1.25 |
+| Expected Trip Distance | 45 km |
+
+### Required Range
 
 ```text
-required range = 75 × 1.15 = 86.25 km
+45 × 1.15 = 51.75 km
 ```
 
-The demo inventory at KOL-01 has no eligible available pack for this trip. SwapSure leaves the local assignment unmade and shows BS-502 at KOL-02 as a suitable demo alternative. The station distance shown in this scenario is simulated.
+### Estimated Usable Range
 
-## Features
+```text
+(90 × 0.78 × 0.95) / 1.25
 
-### Dashboard
-
-- Selected station overview
-- Available, charging, and fault-flagged demo battery counts
-- Recent swap decisions
-- Entry point to start a new swap
-
-### New Swap
-
-- Driver ID and trip details
-- Load and vehicle category selection
-- Battery recommendation with estimated range and margin
-- Expandable explanation of the selected pack
-- Comparison of rejected or lower-ranked packs
-- No-match state with demo alternatives
-- Swap completion flow for eligible recommendations
-
-### Battery Inventory
-
-- Search and filter demo batteries
-- View station, status, charge, health, rated range, cycle count, and fault flag
-- Add or edit fictional battery records
-- Update a battery's demo status
-
-### Swap History
-
-- Review completed swaps and no-match decisions
-- View the driver, station, trip details, result, and explanation
-- Keep a record of the calculation used for each decision
-
-### Demo Simulator
-
-Load preset examples for:
-
-- A heavy trip with a suitable match
-- A heavy long trip with no suitable battery at the current station
-- A standard trip with multiple suitable batteries
-
-### Settings
-
-- Adjust illustrative minimum charge and health thresholds
-- Reset the demo data to its original state
-
-## Technology
-
-- **React** for the user interface
-- **TypeScript** for typed application code
-- **Vite** for local development and production builds
-- **Tailwind CSS or responsive CSS** for layout and styling
-- **Browser `localStorage`** for prototype settings, inventory changes, and swap history
-
-The prototype is designed to run locally without an API key or an external service. The matching decision is calculated in the application using the rules described above.
-
-## Run locally
-
-### Requirements
-
-- Node.js
-- npm
-
-### Install and start
-
-```bash
-npm install
-npm run dev
+= 53.352 km
 ```
 
-Open the local URL printed by Vite in your terminal.
+### Remaining Range Margin
 
-### Create a production build
-
-```bash
-npm run build
+```text
+53.352 - 51.75 = 1.602 km
 ```
 
-If the generated project uses a different package manager, use the equivalent commands for the lockfile included in the repository. Check `package.json` for the available scripts.
+### Result
 
-## Demo data and persistence
+**BS-104 qualifies under the demo eligibility rules.**
 
-All stations, packs, drivers, distances, battery specifications, and recharge estimates in the prototype are fictional. Changes made to demo inventory, settings, and swap history are stored in the current browser using `localStorage`.
+It provides an estimated usable range of approximately 53.4 km, exceeding the calculated trip requirement of approximately 51.8 km.
 
-This means demo changes are local to that browser. They are not shared across operators, devices, or stations, and clearing browser storage may remove them. The prototype does not synchronize inventory with an external service.
+---
 
-## Scope and limitations
+## 🧪 Demonstration Scenarios
 
-SwapSure is a hackathon demonstration, not a production allocation or battery-safety system. It does not use live battery telemetry, real route data, weather, vehicle diagnostics, or Battery Smart APIs. Its estimated usable-range formula is simplified and has not been calibrated against real operational data. Demo thresholds and nearby-station information are illustrative.
+| Scenario | Trip Distance | Load | Expected Result |
+|---|---:|---|---|
+| Successful Local Match | 45 km | Heavy | BS-104 recommended |
+| No Suitable Local Battery | 75 km | Heavy | BS-502 suggested at KOL-02 |
+| Multiple Eligible Batteries | 38 km | Standard | BS-221 recommended |
 
-Any real deployment would require validated battery and vehicle data, approved safety criteria, operational review, access controls, reliable station synchronization, and testing against appropriate real-world conditions.
+### Scenario 1: Successful Battery Match
 
-## Possible next steps
+A driver requests a battery for a 45 km heavy-load journey at KOL-01.
 
-- Integrate authorized, validated battery telemetry and station inventory feeds.
-- Calibrate the range estimate using verified battery and vehicle performance data.
-- Add route and operating-condition inputs where reliable data is available.
-- Add a backend with role-based access and a durable audit trail.
-- Synchronize station inventory and availability across locations.
-- Evaluate the system with approved operational metrics before considering deployment.
+SwapSure evaluates the available batteries and recommends BS-104 because it satisfies the eligibility rules with a smaller sufficient range surplus than other qualifying batteries.
 
-## Project details
+### Scenario 2: No Suitable Local Battery
 
-- **Project title:** SwapSure — Trip-Safe Battery Matching
-- **Challenge:** HackSmart 2.0 — Right Battery, Right Driver
-- **Prototype type:** Responsive web application
+A driver requests a battery for a 75 km heavy-load journey at KOL-01.
+
+The required range is 86.25 km. No local battery satisfies the requirements.
+
+SwapSure leaves the local assignment unmade and suggests BS-502 at the fictional KOL-02 station, approximately 7 km away according to the simulated station data.
+
+### Scenario 3: Multiple Eligible Batteries
+
+A driver requests a battery for a 38 km standard-load journey.
+
+Multiple batteries satisfy the trip requirements. SwapSure recommends BS-221 based on its best-fit range surplus, preserving higher-capacity batteries for more demanding journeys.
+
+---
+
+## 🔄 Application Workflow
+
+```text
+          Start New Swap
+                │
+                ▼
+       Enter Driver Details
+                │
+                ▼
+       Select Trip Distance
+                │
+                ▼
+      Select Vehicle & Load
+                │
+                ▼
+      Calculate Required Range
+                │
+                ▼
+      Evaluate Station Inventory
+                │
+                ▼
+       Apply Eligibility Rules
+                │
+                ▼
+       Eligible Battery Found?
+           /           \
+         Yes            No
+          │              │
+          ▼              ▼
+     Rank Batteries   Search Nearby
+          │             Stations
+          ▼              │
+     Recommend Best      ▼
+         Battery     Show Alternative
+          │          or No-Match Result
+          ▼              │
+     Explain Decision    │
+          │              │
+          ▼              │
+     Complete Swap       │
+          │              │
+          ▼              ▼
+       Record Decision History
+```
+
+---
+
+## 🏗️ System Architecture
+
+```text
+┌──────────────────────────────────┐
+│          Station Operator        │
+└────────────────┬─────────────────┘
+                 │
+                 ▼
+┌──────────────────────────────────┐
+│        React User Interface      │
+│                                  │
+│ Dashboard | New Swap | Inventory │
+│ History   | Settings | Simulator │
+└────────────────┬─────────────────┘
+                 │
+                 ▼
+┌──────────────────────────────────┐
+│      Battery Matching Engine     │
+│                                  │
+│ Range Estimation                 │
+│ Eligibility Validation           │
+│ Best-Fit Ranking                 │
+│ Recommendation Explanation       │
+│ Alternative Station Search       │
+└────────────────┬─────────────────┘
+                 │
+                 ▼
+┌──────────────────────────────────┐
+│        Application Data Layer    │
+│                                  │
+│ Battery Records                  │
+│ Station Records                  │
+│ Swap History                     │
+│ Threshold Settings               │
+└────────────────┬─────────────────┘
+                 │
+                 ▼
+┌──────────────────────────────────┐
+│       Browser Local Storage      │
+└──────────────────────────────────┘
+```
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based user interface |
+| TypeScript | Type-safe application development |
+| Tailwind CSS 4 | Responsive styling and theming |
+| CSS | Custom styling and visual effects |
+| Lucide React | Interface icons |
+| Vite | Development server and production build |
+
+### Application Logic
+
+| Technology | Purpose |
+|---|---|
+| TypeScript | Battery matching and recommendation engine |
+| React Hooks | Application state management |
+| Local Storage | Persistent browser-based data |
+| Rule-Based Algorithms | Eligibility validation and battery ranking |
+| Mathematical Modelling | Trip and usable-range estimation |
+
+### Development & Testing
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Development runtime |
+| npm | Dependency management |
+| Node.js Test Runner | Automated matching algorithm tests |
+| Node.js Assert | Test assertions |
+| tsx | TypeScript execution |
+| TypeScript Compiler | Static type checking |
+
+---
+
+## 📁 Project Structure
+
+```text
+swapsure/
+│
+├── src/
+│   ├── components/
+│   │   ├── DashboardView.tsx
+│   │   ├── EnergyVisuals.tsx
+│   │   ├── HistoryView.tsx
+│   │   ├── InventoryView.tsx
+│   │   ├── Modal.tsx
+│   │   ├── NewSwapView.tsx
+│   │   ├── SettingsView.tsx
+│   │   ├── Sidebar.tsx
+│   │   ├── StatusText.tsx
+│   │   └── ThemeToggle.tsx
+│   │
+│   ├── data/
+│   │   └── seedData.ts
+│   │
+│   ├── types/
+│   │   └── swapsure.ts
+│   │
+│   ├── utils/
+│   │   ├── matching.ts
+│   │   ├── matching.test.ts
+│   │   └── storage.ts
+│   │
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+│
+├── .env.example
+├── .gitignore
+├── index.html
