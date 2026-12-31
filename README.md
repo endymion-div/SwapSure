@@ -979,7 +979,7 @@ Developed as part of the HackSmart 2.0
 
 Team members and their respective GitHub profiles are here:
 
-* **[Sneha Ghosh](https://github.com/endymion-div)** — Frontend
+- **[Sneha Ghosh](https://github.com/endymion-div)** — Frontend
 - **[Oishee Biswas](https://github.com/selenophile-67)** — Backend
 - **[Srimaa Priyadarsini Sahoo](https://github.com/Sri282009)** — UI/UX Designing
 
