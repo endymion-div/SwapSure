@@ -967,17 +967,27 @@ git push origin feature/your-feature
 
 ## 👩‍💻 Developer
 
-**Sneha Ghosh**
+*Sneha Ghosh*
 
-**GitHub:** [@Sky_Lark](https://github.com/endymion-div)
+*GitHub:* [@Sky_Lark](https://github.com/endymion-div)
 
 ---
 
-## ⭐ Support the Project
+## 👥 Contributors
 
-If you find SwapSure innovative, useful, or inspiring, consider giving this repository a ⭐ on GitHub.
+Developed as part of the HackSmart 2.0
 
-Your support encourages further development and exploration of sustainable mobility solutions.
+Team members and their respective GitHub profiles are here:
+
+* **[Sneha Ghosh](https://github.com/endymion-div)** — Frontend
+- **[Oishee Biswas](https://github.com/selenophile-67)** — Backend
+- **[Srimaa Priyadarsini Sahoo](https://github.com/Sri282009)** — UI/UX Designing
+
+---
+
+## ⭐ If you find this project interesting, consider giving the repository a star!
+
+*Made with ❤️ and a passion for building cinematic web experiences.*
 
 ---
 
@@ -985,6 +995,6 @@ Your support encourages further development and exploration of sustainable mobil
 
 ### Right Battery. Right Driver. Smarter Journeys.
 
-*Powering the future of electric mobility, one intelligent swap at a time.*
+Powering the future of electric mobility, one intelligent swap at a time.
 
-**Built with innovation, sustainability and a passion for technology.**
+*Built with innovation, sustainability and a passion for technology.*
