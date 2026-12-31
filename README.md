@@ -663,4 +663,328 @@ swapsure/
 ├── .env.example
 ├── .gitignore
 ├── index.html
-├── meta
+├── metadata.json
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+### Important Files
+
+| File | Responsibility |
+|---|---|
+| `App.tsx` | Main application and state management |
+| `matching.ts` | Core battery recommendation algorithm |
+| `matching.test.ts` | Automated algorithm test cases |
+| `storage.ts` | Local storage and data persistence |
+| `seedData.ts` | Fictional stations, batteries, and demonstration records |
+| `swapsure.ts` | TypeScript interfaces and data models |
+| `NewSwapView.tsx` | Battery matching interface |
+| `InventoryView.tsx` | Battery inventory management |
+| `HistoryView.tsx` | Historical swap records |
+| `SettingsView.tsx` | Configurable thresholds and reset controls |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Ensure the following software is installed:
+
+- Node.js compatible with the project's Vite version.
+- npm.
+- Git.
+- A modern web browser.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/swapsure.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd swapsure
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+### 5. Open the Application
+
+Visit:
+
+```text
+http://localhost:3000
+```
+
+### 6. Create a Production Build
+
+```bash
+npm run build
+```
+
+### 7. Preview the Production Build
+
+```bash
+npm run preview
+```
+
+### 8. Run TypeScript Checks
+
+```bash
+npm run lint
+```
+
+The core battery matching functionality runs locally and does not require an external API key or database.
+
+---
+
+## 🧪 Testing
+
+The project includes automated test cases for the battery matching engine.
+
+Run the tests using:
+
+```bash
+npx tsx --test src/utils/matching.test.ts
+```
+
+The test suite covers scenarios such as:
+
+- Required range calculation.
+- Calculation of the 15% trip reserve.
+- Load-adjusted usable-range estimation.
+- Successful local battery matching.
+- Rejection of fault-flagged batteries.
+- Rejection of charging batteries.
+- Rejection of batteries with insufficient range.
+- Nearby-station recommendations.
+- Best-fit battery ranking.
+- Battery health-based tie-breaking.
+- Charging cycle-based tie-breaking.
+- Trip input validation.
+
+The deterministic matching engine allows recommendation logic to be tested independently of the user interface.
+
+---
+
+## 🌟 What Makes SwapSure Unique?
+
+| Basic Battery Allocation | SwapSure |
+|---|---|
+| Primarily charge-based selection | Multi-parameter battery evaluation |
+| Limited consideration of trip requirements | Trip-aware range estimation |
+| Highest-charge battery selection | Best-fit battery allocation |
+| Limited decision explanations | Explainable recommendations |
+| Fixed eligibility criteria | Configurable demo thresholds |
+| Limited alternatives when inventory is insufficient | Nearby-station and charging alternatives |
+| Limited decision traceability | Detailed swap history |
+| Manual inventory inspection | Interactive inventory dashboard |
+
+SwapSure focuses not only on finding an eligible battery but also on identifying the most appropriate battery for a particular journey.
+
+---
+
+## 🌱 Potential Impact & Sustainability
+
+With validated operational data and appropriate real-world safeguards, the concepts demonstrated by SwapSure could contribute towards:
+
+- More efficient battery inventory utilization.
+- Reduced risk of interrupted EV journeys.
+- Improved battery swapping operations.
+- Better distribution of higher-capacity batteries.
+- Reduced unnecessary battery swaps.
+- Improved driver confidence.
+- More reliable electric mobility services.
+- Sustainable urban transportation.
+
+The project aligns conceptually with the following United Nations Sustainable Development Goals:
+
+- **SDG 7:** Affordable and Clean Energy.
+- **SDG 9:** Industry, Innovation and Infrastructure.
+- **SDG 11:** Sustainable Cities and Communities.
+- **SDG 13:** Climate Action.
+
+These represent potential areas of impact rather than measured project outcomes.
+
+---
+
+## 🎯 Potential Use Cases
+
+- EV battery swapping stations.
+- Electric two-wheeler fleets.
+- Electric three-wheeler fleets.
+- Delivery and logistics vehicles.
+- Last-mile transportation services.
+- Electric cargo vehicles.
+- Fleet management platforms.
+- Battery-as-a-Service platforms.
+- Smart urban mobility networks.
+- Sustainable transportation research.
+
+---
+
+## ⚠️ Current Limitations
+
+SwapSure is a hackathon prototype intended for demonstration and educational purposes.
+
+- All station, driver, battery and inventory records are fictional.
+- The application does not use live battery telemetry.
+- Nearby-station distances are simulated.
+- Charging wait estimates are illustrative.
+- The range estimation formula is simplified and has not been validated against real-world vehicle performance.
+- Eligibility thresholds are not official battery safety standards.
+- The application is not connected to Battery Smart APIs or operational systems.
+- Inventory and swap history are stored locally in the browser.
+- Data is not synchronized across stations or devices.
+- Clearing browser storage may remove locally saved changes.
+- The application does not currently provide production-level authentication or authorization.
+
+**SwapSure must not be used to make real-world battery safety, dispatch or operational allocation decisions without appropriate validation and safeguards.**
+
+---
+
+## 🔮 Future Enhancements
+
+### Advanced Battery Intelligence
+
+- Machine Learning-based range prediction.
+- Battery degradation forecasting.
+- Predictive battery maintenance.
+- Historical battery performance analysis.
+- Temperature-aware range estimation.
+- Weather and road-condition integration.
+- Real-world battery range calibration.
+
+### Real-Time Station Connectivity
+
+- Authorized Battery Management System (BMS) integration.
+- Live battery telemetry.
+- Real-time inventory synchronization.
+- GPS-based station discovery.
+- Route-aware battery recommendations.
+- Live charging progress tracking.
+- Battery reservation system.
+
+### Fleet & Operator Management
+
+- Secure user authentication.
+- Role-based access control.
+- Centralized station management.
+- Fleet-level analytics.
+- Driver profiles.
+- Operator activity logs.
+- Downloadable analytical reports.
+- Cloud-based database integration.
+
+### Advanced Optimization
+
+- Multi-station inventory optimization.
+- Battery demand forecasting.
+- Intelligent charging schedules.
+- Battery lifecycle optimization.
+- Dynamic allocation strategies.
+- Carbon footprint estimation.
+- Operational performance monitoring.
+
+---
+
+## 📚 Learning Outcomes
+
+This project demonstrates practical knowledge of:
+
+- Rule-based recommendation systems.
+- Algorithm design and optimization.
+- Mathematical modelling.
+- Explainable decision-making.
+- Electric vehicle battery management concepts.
+- Resource allocation strategies.
+- React component architecture.
+- TypeScript programming.
+- Responsive web development.
+- Application state management.
+- Browser-based data persistence.
+- Automated testing.
+- UI/UX design.
+- Sustainable technology development.
+- Real-world problem-solving through software engineering.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a new feature branch.
+
+```bash
+git checkout -b feature/your-feature
+```
+
+3. Commit your changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push your changes.
+
+```bash
+git push origin feature/your-feature
+```
+
+5. Open a Pull Request.
+
+---
+
+## 🙏 Acknowledgements
+
+- HackSmart 2.0.
+- Right Battery, Right Driver Challenge.
+- Battery Smart, for the challenge context.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Vite.
+- Lucide.
+- The open-source developer community.
+
+---
+
+## 👩‍💻 Developer
+
+**Sneha Ghosh**
+
+**GitHub:** [@Sky_Lark](https://github.com/endymion-div)
+
+---
+
+## ⭐ Support the Project
+
+If you find SwapSure innovative, useful, or inspiring, consider giving this repository a ⭐ on GitHub.
+
+Your support encourages further development and exploration of sustainable mobility solutions.
+
+---
+
+# 🔋 SwapSure
+
+### Right Battery. Right Driver. Smarter Journeys.
+
+*Powering the future of electric mobility, one intelligent swap at a time.*
+
+**Built with innovation, sustainability and a passion for technology.**
